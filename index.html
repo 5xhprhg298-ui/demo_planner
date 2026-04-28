@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NOME_SPOSO & NOME_SPOSA – DATA</title>
+  <meta name="description" content="Partecipazione digitale: NOME_SPOSO & NOME_SPOSA – DATA. Info, mappa, regalo e RSVP." />
+
+  <style>
+    :root{
+      --bg:#fbf6ee;
+      --card:#ffffff;
+      --text:#2b2622;
+      --muted:#6b5f56;
+      --accent:#b8895b;
+      --accent2:#e9d6c4;
+      --shadow: 0 10px 30px rgba(0,0,0,.08);
+      --radius: 18px;
+      --max: 980px;
+      --pad: 22px;
+      --font: "Nunito", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+      --serif: "Playfair Display", Georgia, serif;
+    }
+    *{box-sizing:border-box}
+    body{margin:0; font-family:var(--font); color:var(--text); background:linear-gradient(180deg,var(--bg),#fff);}
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:30px var(--pad)}
+    .nav{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: rgba(251,246,238,.75);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+    .nav .wrap{display:flex; align-items:center; justify-content:space-between; padding:12px var(--pad)}
+    .nav a{font-weight:800; text-decoration:none}
+    .pill{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:10px 14px; border-radius:999px; background:var(--card);
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: 0 6px 20px rgba(0,0,0,.06);
+      text-decoration:none;
+      font-weight:800;
+      white-space:nowrap;
+    }
+    header.hero{
+      padding:34px 0 10px;
+      text-align:center;
+    }
+    .names{
+      font-family:var(--serif);
+      font-size:46px; line-height:1.0;
+      margin:10px 0 6px;
+      letter-spacing:.3px;
+    }
+    .date{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 14px; border-radius:999px;
+      border:1px solid rgba(0,0,0,.08);
+      background: rgba(255,255,255,.75);
+      box-shadow: var(--shadow);
+      color:var(--muted);
+      font-weight:800;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid rgba(0,0,0,.08);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:18px;
+    }
+    .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .section{padding:18px 0}
+    h2{margin:0 0 10px; font-size:22px}
+    p{margin:0 0 10px; color:var(--muted); line-height:1.7}
+    .countdown{
+      display:flex; gap:10px; justify-content:center; flex-wrap:wrap;
+      margin:16px 0 0;
+    }
+    .tile{
+      min-width:86px;
+      padding:12px 14px;
+      border-radius:16px;
+      background: linear-gradient(180deg,#fff,rgba(233,214,196,.24));
+      border:1px solid rgba(0,0,0,.08);
+      box-shadow: 0 8px 24px rgba(0,0,0,.06);
+      text-align:center;
+    }
+    .tile b{display:block; font-size:22px}
+    .tile span{font-size:12px; color:var(--muted); font-weight:800; letter-spacing:.4px}
+    .btnRow{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:12px 16px; border-radius:12px; text-decoration:none; font-weight:900;
+      border:1px solid rgba(0,0,0,.10);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      cursor:pointer;
+      font: inherit;
+    }
+    .btn.primary{background: linear-gradient(135deg,var(--accent),#d7a77a); color:#fff; border-color:transparent}
+    .list{margin:10px 0 0 18px; color:var(--muted); line-height:1.8}
+    .map{
+      width:100%;
+      aspect-ratio: 16 / 10;
+      border:0;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+    label{display:block; font-weight:900; margin:10px 0 6px}
+    input, select, textarea{
+      width:100%; padding:12px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(0,0,0,.14);
+      background:#fff;
+      font: inherit;
+    }
+    textarea{min-height:94px; resize:vertical}
+    footer{padding:10px 0 40px; text-align:center; color:var(--muted); font-size:14px}
+    .tiny{font-size:13px}
+    .muted{color:var(--muted)}
+    .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; }
+
+    /* ====== GIFT / IBAN styles ====== */
+    .giftBox{
+      margin-top:12px;
+      padding:14px;
+      border-radius:16px;
+      background: linear-gradient(180deg,#fff,rgba(233,214,196,.22));
+      border:1px solid rgba(0,0,0,.08);
+    }
+    .giftRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px;
+      border-radius:14px;
+      background: rgba(255,255,255,.7);
+      border:1px solid rgba(0,0,0,.06);
+    }
+    .giftRow + .giftRow{ margin-top:10px; }
+    .giftLabel{ font-weight:900; font-size:13px; color:var(--muted); margin-bottom:4px; }
+    .giftValue{ font-weight:900; overflow-wrap:anywhere; }
+
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+      .names{font-size:38px}
+      .pill{padding:10px 12px}
+    }
+  </style>
+
+  <!-- OPTIONAL: Google Fonts (puoi toglierle se vuoi 100% offline) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- NAV -->
+  <div class="nav">
+    <div class="wrap">
+      <a href="#top">NOME_SPOSO & NOME_SPOSA</a>
+      <a class="pill" id="waBtn" href="#" target="_blank" rel="noopener">💬 WhatsApp</a>
+    </div>
+  </div>
+
+  <main class="wrap" id="top">
+    <!-- HERO -->
+    <header class="hero">
+      <div class="date">📅 DATA • 📍 CITTÀ</div>
+      <div class="names">NOME_SPOSO <span style="color:var(--accent)">&</span> NOME_SPOSA</div>
+      <p>Con grande gioia vi invitiamo a celebrare con noi questo giorno speciale.</p>
+
+      <div class="countdown" aria-label="Countdown">
+        <div class="tile"><b id="dd">--</b><span>GIORNI</span></div>
+        <div class="tile"><b id="hh">--</b><span>ORE</span></div>
+        <div class="tile"><b id="mm">--</b><span>MINUTI</span></div>
+        <div class="tile"><b id="ss">--</b><span>SECONDI</span></div>
+      </div>
+
+      <div class="btnRow" style="justify-content:center; margin-top:16px">
+        <a class="btn primary" href="#rsvp">✅ Conferma presenza</a>
+        <a class="btn" href="#luoghi">🗺️ Vedi luoghi</a>
+        <a class="btn" href="#regalo">🎁 Regalo</a>
+      </div>
+    </header>
+
+    <!-- INFO -->
+    <section class="section grid">
+      <div class="card">
+        <h2>📍 Cerimonia</h2>
+        <p><b>Chiesa/Comune:</b> NOME LUOGO</p>
+        <p><b>Ora:</b> 00:00</p>
+        <p class="tiny muted">Indirizzo: VIA, CITTÀ</p>
+      </div>
+
+      <div class="card">
+        <h2>🥂 Ricevimento</h2>
+        <p><b>Location:</b> NOME LOCATION</p>
+        <p><b>Ora:</b> 00:00</p>
+        <p class="tiny muted">Indirizzo: VIA, CITTÀ</p>
+      </div>
+    </section>
+
+    <!-- LUOGHI + MAPPA -->
+    <section class="section" id="luoghi">
+      <div class="card">
+        <h2>🗺️ Mappa</h2>
+        <p>Qui trovi la posizione. (Sostituisci l’embed con la location reale.)</p>
+
+        <!-- Sostituisci src con il tuo link embed Google Maps -->
+        <iframe class="map"
+          src="https://www.google.com/maps?q=Duomo%20Milano&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+        <div class="btnRow">
+          <a class="btn" id="mapsBtn" href="#" target="_blank" rel="noopener">📍 Apri su Google Maps</a>
+          <a class="btn primary" id="waBtn2" href="#" target="_blank" rel="noopener">💬 Scrivici su WhatsApp</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROGRAMMA -->
+    <section class="section">
+      <div class="card">
+        <h2>🕒 Programma</h2>
+        <ul class="list">
+          <li><b>00:00</b> – Cerimonia</li>
+          <li><b>00:00</b> – Foto</li>
+          <li><b>00:00</b> – Arrivo in location</li>
+          <li><b>00:00</b> – Cena e festa</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- REGALO (IBAN) -->
+    <section class="section" id="regalo">
+      <div class="card">
+        <h2>🎁 Un pensiero per noi</h2>
+        <p>
+          La vostra presenza è per noi il regalo più grande.
+          Se desiderate farci un pensiero, potete contribuire al nostro progetto di vita insieme.
+        </p>
+
+        <div class="giftBox">
+          <div class="giftRow">
+            <div>
+              <div class="giftLabel">Intestatario</div>
+              <div class="giftValue" id="giftName">NOME COGNOME / ENTRAMBI</div>
+            </div>
+            <button class="btn" type="button" id="copyNameBtn">📋 Copia</button>
+          </div>
+
+          <div class="giftRow">
+            <div style="min-width:0;">
+              <div class="giftLabel">IBAN</div>
+              <div class="giftValue mono" id="giftIban">IT00X0000000000000000000000</div>
+              <div class="tiny muted" id="giftBank">Banca: NOME BANCA (opzionale)</div>
+            </div>
+            <button class="btn primary" type="button" id="copyIbanBtn">✅ Copia IBAN</button>
+          </div>
+
+          <div class="giftRow" style="align-items:flex-start;">
+            <div style="min-width:0;">
+              <div class="giftLabel">Causale (consigliata)</div>
+              <div class="giftValue" id="giftReason">Regalo matrimonio NOME_SPOSO & NOME_SPOSA</div>
+            </div>
+            <button class="btn" type="button" id="copyReasonBtn">📋 Copia</button>
+          </div>
+
+          <div class="btnRow" style="margin-top:14px">
+            <a class="btn" id="waGift" href="#" target="_blank" rel="noopener">💬 Invia ricevuta su WhatsApp</a>
+            <a class="btn" href="#rsvp">✅ Vai all’RSVP</a>
+          </div>
+
+          <p class="tiny muted" style="margin-top:10px">
+            Grazie di cuore per l’affetto e per essere parte di questo giorno 💛
+          </p>
+        </div>
+
+        <p class="tiny" id="copyToast" style="display:none; margin-top:12px; font-weight:900;">
+          ✅ Copiato!
+        </p>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="section" id="rsvp">
+      <div class="card">
+        <h2>✅ Conferma la tua presenza (RSVP)</h2>
+        <p>Compila in 30 secondi. Grazie! 💛</p>
+
+        <!-- Opzione A: Formspree (consigliato per side-project, zero backend)
+             1) crea un form su formspree.io
+             2) sostituisci l'URL action qui sotto -->
+        <form id="rsvpForm" action="https://formspree.io/f/FORM_ID" method="POST">
+          <label for="nome">Nome e Cognome</label>
+          <input id="nome" name="nome" autocomplete="name" required />
+
+          <label for="partecipazione">Parteciperai?</label>
+          <select id="partecipazione" name="partecipazione" required>
+            <option value="" selected disabled>Seleziona…</option>
+            <option>Sì, ci sarò 🎉</option>
+            <option>No, non riesco 😢</option>
+          </select>
+
+          <label for="persone">Numero persone</label>
+          <select id="persone" name="persone" required>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+          </select>
+
+          <label for="note">Note (allergie, intolleranze, richieste)</label>
+          <textarea id="note" name="note" placeholder="Es. senza glutine, vegetariano…"></textarea>
+
+          <div class="btnRow" style="margin-top:14px">
+            <button class="btn primary" type="submit">📨 Invia RSVP</button>
+            <a class="btn" id="waRsvp" href="#" target="_blank" rel="noopener">📲 Invia via WhatsApp</a>
+          </div>
+
+          <p class="tiny muted" style="margin-top:10px">
+            Se il modulo non funziona, usa il bottone WhatsApp: rispondiamo noi.
+          </p>
+        </form>
+
+        <p id="okMsg" class="tiny" style="display:none; margin-top:12px; font-weight:900;">
+          ✅ Grazie! Conferma inviata.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTATTI -->
+    <section class="section">
+      <div class="card">
+        <h2>📞 Contatti</h2>
+        <p><b>NOME_SPOSO:</b> +39 XXX XXX XXXX</p>
+        <p><b>NOME_SPOSA:</b> +39 XXX XXX XXXX</p>
+        <p class="tiny">Per qualsiasi dubbio, scriveteci su WhatsApp 💬</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>Con amore, <b>NOME_SPOSO & NOME_SPOSA</b> 💛</div>
+      <div class="tiny">© <span id="y"></span></div>
+    </footer>
+  </main>
+
+  <script>
+    // ====== CONFIG (cambia qui e hai finito) ======
+    const CONFIG = {
+      groom: "NOME_SPOSO",
+      bride: "NOME_SPOSA",
+      // Data evento: formato YYYY-MM-DDTHH:mm:ss (ora locale)
+      weddingDate: "2026-07-17T16:30:00",
+      whatsappNumber: "39XXXXXXXXXX", // senza +, es: 393331112233
+      mapsUrl: "https://www.google.com/maps?q=Duomo+Milano",
+
+      // Regalo / IBAN
+      giftName: "NOME COGNOME / ENTRAMBI",
+      giftIban: "IT00X0000000000000000000000",
+      giftBank: "NOME BANCA" // opzionale (metti "" per nasconderla)
+    };
+
+    // ====== WhatsApp base ======
+    const waBase = `https://wa.me/${CONFIG.whatsappNumber}?text=`;
+
+    // WhatsApp links (contatti generici)
+    const waText = encodeURIComponent(
+      `Ciao! Sono ____ e vorrei informazioni sul matrimonio di ${CONFIG.groom} & ${CONFIG.bride}.`
+    );
+
+    function setHref(id, href){
+      const el = document.getElementById(id);
+      if(el) el.href = href;
+    }
+
+    setHref("waBtn", waBase + waText);
+    setHref("waBtn2", waBase + waText);
+
+    // Google Maps
+    setHref("mapsBtn", CONFIG.mapsUrl);
+
+    // ====== RSVP via WhatsApp ======
+    const waRsvpText = () => {
+      const nome = document.getElementById("nome")?.value || "—";
+      const part = document.getElementById("partecipazione")?.value || "—";
+      const pers = document.getElementById("persone")?.value || "—";
+      const note = document.getElementById("note")?.value || "—";
+      return encodeURIComponent(
+        `RSVP - ${CONFIG.groom} & ${CONFIG.bride}\n` +
+        `Nome: ${nome}\n` +
+        `Partecipo: ${part}\n` +
+        `Persone: ${pers}\n` +
+        `Note: ${note}`
+      );
+    };
+
+    setHref("waRsvp", waBase + waRsvpText());
+
+    // Update waRsvp on input
+    ["nome","partecipazione","persone","note"].forEach(id=>{
+      const el = document.getElementById(id);
+      if(el) el.addEventListener("input", ()=> setHref("waRsvp", waBase + waRsvpText()));
+      if(el) el.addEventListener("change", ()=> setHref("waRsvp", waBase + waRsvpText()));
+    });
+
+    // ====== Gift / IBAN fill + copy ======
+    const giftNameEl = document.getElementById("giftName");
+    const giftIbanEl = document.getElementById("giftIban");
+    const giftReasonEl = document.getElementById("giftReason");
+    const giftBankEl = document.getElementById("giftBank");
+    const toast = document.getElementById("copyToast");
+
+    if (giftNameEl) giftNameEl.textContent = CONFIG.giftName || `${CONFIG.groom} & ${CONFIG.bride}`;
+    if (giftIbanEl) giftIbanEl.textContent = CONFIG.giftIban || "—";
+    if (giftReasonEl) giftReasonEl.textContent = `Regalo matrimonio ${CONFIG.groom} & ${CONFIG.bride}`;
+
+    // Banca: se vuota, nascondi
+    if (giftBankEl){
+      if (CONFIG.giftBank && CONFIG.giftBank.trim().length > 0){
+        giftBankEl.textContent = `Banca: ${CONFIG.giftBank}`;
+      } else {
+        giftBankEl.style.display = "none";
+      }
+    }
+
+    function showToast(){
+      if(!toast) return;
+      toast.style.display = "block";
+      clearTimeout(window.__t);
+      window.__t = setTimeout(()=> toast.style.display="none", 1400);
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        showToast();
+      }catch(e){
+        // fallback vecchio stile
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast();
+      }
+    }
+
+    const copyNameBtn = document.getElementById("copyNameBtn");
+    const copyIbanBtn = document.getElementById("copyIbanBtn");
+    const copyReasonBtn = document.getElementById("copyReasonBtn");
+
+    if (copyNameBtn) copyNameBtn.addEventListener("click", ()=> copyText(giftNameEl?.textContent || ""));
+    if (copyIbanBtn) copyIbanBtn.addEventListener("click", ()=> copyText(giftIbanEl?.textContent || ""));
+    if (copyReasonBtn) copyReasonBtn.addEventListener("click", ()=> copyText(giftReasonEl?.textContent || ""));
+
+    // WhatsApp: invio ricevuta
+    const waGift = document.getElementById("waGift");
+    if (waGift){
+      const msg = encodeURIComponent(
+        `Ciao ${CONFIG.groom} & ${CONFIG.bride}! 💛\n` +
+        `Ho fatto il bonifico.\n` +
+        `Intestatario: ${giftNameEl?.textContent || ""}\n` +
+        `IBAN: ${giftIbanEl?.textContent || ""}\n` +
+        `Causale: ${giftReasonEl?.textContent || ""}\n` +
+        `Ti invio qui la ricevuta 😊`
+      );
+      waGift.href = `${waBase}${msg}`;
+    }
+
+    // ====== Countdown ======
+    const target = new Date(CONFIG.weddingDate).getTime();
+    const dd = document.getElementById("dd");
+    const hh = document.getElementById("hh");
+    const mm = document.getElementById("mm");
+    const ss = document.getElementById("ss");
+
+    function tick(){
+      const now = Date.now();
+      let diff = Math.max(0, target - now);
+
+      const d = Math.floor(diff / (1000*60*60*24));
+      diff -= d * (1000*60*60*24);
+      const h = Math.floor(diff / (1000*60*60));
+      diff -= h * (1000*60*60);
+      const m = Math.floor(diff / (1000*60));
+      diff -= m * (1000*60);
+      const s = Math.floor(diff / 1000);
+
+      dd.textContent = String(d);
+      hh.textContent = String(h).padStart(2,"0");
+      mm.textContent = String(m).padStart(2,"0");
+      ss.textContent = String(s).padStart(2,"0");
+    }
+    tick();
+    setInterval(tick, 1000);
+
+    // Footer year
+    document.getElementById("y").textContent = new Date().getFullYear();
+
+    // Success message (fallback)
+    document.getElementById("rsvpForm").addEventListener("submit", ()=>{
+      document.getElementById("okMsg").style.display = "block";
+    });
+  </script>
+</body>
+</html>
